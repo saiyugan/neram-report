@@ -1,6 +1,6 @@
 # NERAM report — originality, citation and writing audit (proposal, not applied)
 
-Audited version: revision 5 (GitHub saiyugan/neram-report, commit ce82c8c). **No final file and no GitHub file has been changed.** The proposed text below was test-built separately and still fits exactly two A4 pages (preview PDF attached as PROPOSED_NERAM_Report_preview.pdf).
+Audited version: revision 5 (GitHub saiyugan/neram-report, commit ce82c8c). This audit was reviewed by the user's second reviewer (ChatGPT), who approved it in principle and asked for four corrections (see section 8). Revision 6 applies the audit's edits plus those corrections.
 
 ## 1. Audit table
 
@@ -20,7 +20,7 @@ Audited version: revision 5 (GitHub saiyugan/neram-report, commit ce82c8c). **No
 | 12 | P2 bullet heading: "One view of the whole chain." and "so anyone can see why the system acted as it did" | Slogan-like; "the system" can be read as a working device. | Minor | "Replayable decisions. … so a reviewer can trace why the simulated system acted." |
 | 13 | P1 title: "Forecasting each patient's intraoperative temperature signal …" | Describes the project's purpose; the same title band states "Proof-of-concept, not a medical device". | No issue | Keep. |
 | 14 | P1/P2 technical terms: state-space filter, Gaussian-sum, GPB2, predictive distribution, Monte Carlo | Standard terminology, not textual similarity. | No issue | Keep; no citation needed in a two-page partner report. |
-| 15 | P2 table and bullets: 4,456 / 1,100 cases, 161 empty cases, 0.1 °C rounding, 7 states / 14 transitions, 18 tests, 94 / 13 / 0, 79 / 1, 200,000 draws | Project facts, sourced from the project repository linked in the footer (see NERAM_Report_Source_Audit.md for file-level evidence). | No issue | Keep. |
+| 15 | P2 table and bullets: 4,456 / 1,100 cases, 161 empty cases, 0.1 °C rounding, 7 states / 14 transitions, 18 tests, 94 / 13 / 0, 79 / 1, 200,000 draws | Project facts, sourced from the project repository linked in the footer: docs/RESULTS.md, docs/DATA_CARD.md, docs/PREREGISTRATION_final.md, controller/results/run_console.txt, docs/VERIFICATION_REPORT.md, hardware/README.md and hardware/docs/feasibility.md. | No issue | Keep. |
 | 16 | References [1] and [2] | Verified: Sessler DI, Lancet 2016;387(10038):2655–64 (PMID 26775126); Lee H-C et al., Sci Data 2022;9:279 (VitalDB). | No issue | Keep. |
 | 17 | P2 safety bullet, maturity box, applications, collaboration list, footer | Plain, specific and consistent with the locked facts. | No issue | Keep. |
 
@@ -38,13 +38,13 @@ The report was written for this project from the NERAM repository's own document
 | VitalDB as the data source | [2] | Verified |
 | "Warming is often adjusted only after a low reading appears" | none | Removed (item 4) |
 | "Temperature drifts slowly" | general | Acceptable as framing; no number attached |
-| All project numbers | project repository | Verified (source audit file) |
+| All project numbers | project repository | Verified against the repository files listed in item 15 |
 
 ## 4. Sentences recommended for humanising
 
 Items 5–12 above. Everything else is left unchanged on purpose; rewriting it would only make it different, not better.
 
-## 5. Complete revised report text (proposed)
+## 5. Complete revised report text (revision 6, as built)
 
 ```
 NERAM
@@ -60,25 +60,25 @@ Aim. To give the anaesthesia team an earlier, patient-specific view of where a p
 go next, with the clinician in charge.
 
 The clinical problem
-General anaesthesia impairs temperature control. As skin blood
-vessels dilate, heat held in the body’s core spreads to the arms
-and legs, and the patient then loses more heat to the cool
-operating room than the body produces. Unwarmed patients
-typically cool by 1–2 °C, and perioperative hypothermia is
-associated with surgical site infection, impaired blood clotting
-and increased transfusion requirement [1].
-The fall is gradual and varies between patients. Monitoring shows
-the current reading, so warming decisions respond to what has
-already been measured.
-NERAM asks a simple question: could a model fitted to one
-patient’s own readings flag a likely decline early enough to act
-on? So far this has been studied only as an engineering problem,
-not a clinical one.
+General anaesthesia weakens the body’s normal temperature-control
+responses. It reduces the vasoconstriction that normally limits blood flow to
+the skin and limbs, allowing heat to redistribute from the core to peripheral
+tissues. After this initial redistribution, heat loss to the operating-room
+environment can exceed metabolic heat production. Unwarmed
+anaesthetised patients typically become hypothermic by 1–2 °C, and
+perioperative hypothermia is associated with surgical site infection,
+impaired blood clotting and increased transfusion requirement [1].
+Temperature changes during surgery vary between patients. A temperature
+reading shows the measured state at that time; it does not, by itself,
+indicate the subsequent trend.
 
-CAD of the hand and foot warming modules and the bedside
-controller, placed in the NERAM Unity viewer. The mannequin, room
-and surgeon are illustrative stand-ins; nothing has been
-manufactured.
+CAD of the hand and foot warming modules and the
+bedside controller, placed in the NERAM Unity viewer.
+The mannequin, room and surgeon are illustrative stand-ins; nothing has been manufactured.
+
+NERAM asks a simple question: could a model fitted to one patient’s own
+readings flag a likely decline early enough to act on? So far this has been
+studied only as an engineering problem, not a clinical one.
 
 How NERAM works: three connected layers
 
@@ -108,7 +108,9 @@ as core temperature.
 
 References: [1] Sessler DI. Perioperative thermoregulation and heat balance. Lancet. 2016;387:2655–64. [2] Lee H-C, Park Y, Yoon SB, et al. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. Sci Data. 2022;9:279.
 
-What makes the approach interesting
+
+--- page break ---
+What makes the approach interesting
 • Designed for one patient, not a population curve. The model is intended to learn from that patient’s own readings,
 attach uncertainty to every forecast and separate probable artefacts from real change.
 • One consistent forecast distribution. Intervals and threshold probabilities come from the same predictive distribution; on
@@ -133,7 +135,7 @@ Robust state-space filter (Gaussian-sum, GPB2) in Python with a per-minute
 export. Checks pass on synthetic data: closed-form limit, Monte Carlo agreement,
 no use of future data.
 
-Verified on synthetic data. The realdata fit has not yet succeeded, so no
+Verified on synthetic data. The real-data fit has not yet succeeded, so no
 real-data accuracy is claimed.
 
 Data pipeline
@@ -218,7 +220,8 @@ Team and roles: Saiyugan Jegan (lead; digital twin, integration, viewer) · Neha
 subject to their respective licences.
 Project repository: github.com/shreehannayak/neram-thermal-digital-twin · Contact: Saiyugan Jegan, 9a34saiyuganjegan@gmail.com
 
-
+
+--- page break ---
 ```
 
 Diagram (unchanged): Input (patient temperature signal, synthetic demo) → 1 Digital twin (verified, synthetic) → 2 Controller (simulated) ⇄ 3 Warming (paper design + CAD); Unity replay viewer band underneath, visualisation only.
@@ -228,8 +231,8 @@ Diagram (unchanged): Input (patient temperature signal, synthetic demo) → 1 Di
 | Location | Before | After | Reason |
 |---|---|---|---|
 | P1 lead | From watching a patient's temperature to anticipating where it is heading. NERAM aims to give … view of thermal risk, with the clinician always in charge. | Aim. To give the anaesthesia team an earlier, patient-specific view of where a patient's temperature signal is likely to go next, with the clinician in charge. | Removes slogan; uses "temperature signal" consistently |
-| P1 clinical, sentences 1–3 | General anaesthesia blunts … spreads out towards the arms and legs, and the cool operating room keeps drawing heat away. Without active warming, a fall of one to two degrees Celsius is common … wound infection, impaired clotting and a greater need for transfusion [1]. | General anaesthesia impairs temperature control. As skin blood vessels dilate, heat held in the body's core spreads to the arms and legs, and the patient then loses more heat to the cool operating room than the body produces. Unwarmed patients typically cool by 1–2 °C, and perioperative hypothermia is associated with surgical site infection, impaired blood clotting and increased transfusion requirement [1]. | Physiologically complete (mechanism and order); terms match the cited source |
-| P1 clinical, paragraph 2 | … so it is often noticed only once a low reading has appeared, and warming is adjusted in response to what has already been measured. | The fall is gradual and varies between patients. Monitoring shows the current reading, so warming decisions respond to what has already been measured. | Removes an uncited practice claim |
+| P1 clinical, sentences 1–3 (superseded by section 8, item 1) | General anaesthesia blunts … spreads out towards the arms and legs, and the cool operating room keeps drawing heat away. Without active warming, a fall of one to two degrees Celsius is common … wound infection, impaired clotting and a greater need for transfusion [1]. | General anaesthesia impairs temperature control. As skin blood vessels dilate, heat held in the body's core spreads to the arms and legs, and the patient then loses more heat to the cool operating room than the body produces. Unwarmed patients typically cool by 1–2 °C, and perioperative hypothermia is associated with surgical site infection, impaired blood clotting and increased transfusion requirement [1]. | Physiologically complete (mechanism and order); terms match the cited source |
+| P1 clinical, paragraph 2 (superseded by section 8, item 2) | … so it is often noticed only once a low reading has appeared, and warming is adjusted in response to what has already been measured. | The fall is gradual and varies between patients. Monitoring shows the current reading, so warming decisions respond to what has already been measured. | Removes an uncited practice claim |
 | P1 clinical, paragraph 3 | could a model that learns from … point to a likely decline … So far the answer is an engineering one, not a clinical one. | could a model fitted to … flag a likely decline … So far this has been studied only as an engineering problem, not a clinical one. | Avoids implying demonstrated learning; plainer |
 | P1 caption | Chips show each layer's maturity today | Labels show each layer's current maturity | Removes jargon |
 | P1 twin | It also says when it should not be trusted. | It also flags when its output should not be used. | Not anthropomorphic |
@@ -261,3 +264,14 @@ No other text, number, figure, table cell, author, role, reference, link or foot
 | Safety layers not demonstrated | Safety bullet ✔ |
 | No new metrics, outcomes or capabilities added | ✔ |
 | Two A4 pages; black/white/grey; four authors in order; roles, footer, references and link unchanged | ✔ (test build) |
+
+## 8. Reviewer corrections applied in revision 6
+
+| # | Correction requested | Applied |
+|---|---|---|
+| 1 | Clinical paragraph replaced with the reviewer's exact wording: "General anaesthesia weakens the body's normal temperature-control responses. It reduces the vasoconstriction that normally limits blood flow to the skin and limbs, allowing heat to redistribute from the core to peripheral tissues. After this initial redistribution, heat loss to the operating-room environment can exceed metabolic heat production. Unwarmed anaesthetised patients typically become hypothermic by 1–2 °C, and perioperative hypothermia is associated with surgical site infection, impaired blood clotting and increased transfusion requirement [1]." | Yes, verbatim; citation [1] kept |
+| 2 | Monitoring paragraph replaced with: "Temperature changes during surgery vary between patients. A temperature reading shows the measured state at that time; it does not, by itself, indicate the subsequent trend." | Yes, verbatim |
+| 3 | "realdata fit" → "real-data fit" | The PDF and DOCX always read "real-data" (5 occurrences in the DOCX). The error came from the text extractor dropping a hyphen at a line break when section 5 was generated. Section 5 and the extracted-text file are now produced with line-end hyphens restored and every word checked against the DOCX; "realdata", "highfidelity" and "standins" no longer appear. |
+| 4 | Remove the reference to NERAM_Report_Source_Audit.md | Yes; item 15 and section 3 now name the repository files directly |
+
+**One layout change was unavoidable.** Correction 1 is about 35 words longer than the paragraph it replaces, which pushed page 1 onto a third page. No wording was cut. Instead, the text column beside the CAD render on page 1 was widened (5,350 → 6,200 twentieths of a point), which makes that render slightly smaller. Font sizes, margins, spacing and every other element are unchanged. The PDF is two A4 pages; both pages were checked visually.
