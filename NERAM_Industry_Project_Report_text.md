@@ -1,6 +1,6 @@
 # NERAM Industry Project Report — extracted text
 
-Text extracted with pdftotext -layout from NERAM_Industry_Project_Report.pdf (revision 4, 5 Dec 2026). Images are described at the end.
+Text extracted with pdftotext -layout from NERAM_Industry_Project_Report.pdf (revision 5, final, 5 Dec 2026). Images are described at the end.
 
 ```
 NERAM
@@ -107,7 +107,8 @@ None of this is demonstrated yet.
 
 
 Team and roles: Saiyugan Jegan (lead; digital twin, integration, viewer) · Neharikaa M (CAD) · Suchita Venkatesh (controller) · Shreehan S Nayak (hardware).
-© 2026 the four authors named above. May be shared unchanged with credit to the authors; any other use needs their written permission.
+© 2026 the four authors named above. This report may be shared unchanged with attribution. Reuse of separately licensed project materials remains
+subject to their respective licences.
 Project repository: github.com/shreehannayak/neram-thermal-digital-twin · Contact: Saiyugan Jegan, 9a34saiyuganjegan@gmail.com
 ```
 
