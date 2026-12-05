@@ -1,6 +1,6 @@
 # NERAM Industry Project Report — extracted text
 
-Text extracted with pdftotext -layout from NERAM_Industry_Project_Report.pdf (revision 2, 5 Dec 2026). Images are described in brackets.
+Text extracted with pdftotext -layout from NERAM_Industry_Project_Report.pdf (revision 3, 5 Dec 2026). Images are described at the end.
 
 ```
     NERAM
@@ -57,52 +57,52 @@ fidelity multi-parameter vital signs database in surgical patients. Sci Data. 20
   synthetic data the probabilities match a 200,000-draw Monte Carlo check.
 • Forecast to trigger, feedback to dose. The forecast can only open a capped warming state; the dose comes from the
   current estimate and module limits.
-• Safety designed in layers. A latching hardware cutoff that needs no firmware, firmware limits with a watchdog, and
-  supervisory fault handling, each designed to cut heater power on its own. None is built yet.
+• Safety designed in layers. A proposed firmware-free hardware cutoff, MCU firmware limits with a watchdog, and
+  supervisory fault handling; each lower layer is designed to cut power without the layers above. None is built yet.
 • One view of the whole chain. The Unity viewer lines up signal, forecast, controller decisions and channel commands on a
   3D model, so anyone can see why the system acted as it did.
 Where the work stands
- Component                 What exists today                                                                           Maturity
- Digital twin              Robust state-space filter (Gaussian-sum, GPB2) in Python with a per-minute                  Verified on synthetic data. The real-
-                           export. Checks pass on synthetic data: closed-form limit, Monte Carlo agreement,            data fit has not yet succeeded, so no
-                           no use of future data.                                                                      real-data accuracy is claimed.
- Data pipeline             VitalDB open dataset [2]: cases with a temperature track split into 4,456                   Development stage. An earlier
-                           development and 1,100 frozen held-out cases, untouched; final-test protocol still           model did worse than carrying the
-                           in draft. The first fit stalled on 0.1 °C rounding of readings; a fix is written, not yet   last value forward and was replaced.
-                           run.
- Controller                Python version (MATLAB/Simulink unavailable): 7 states, 14 transitions, latched             Simulated, with hardware stand-ins
-                           faults. 18 simulated test cases pass; a 19th is blocked until a real-data twin file         and an assumed warming response.
-                           exists.
- Hardware                  Paper design: STM32 Nucleo-G474RE, 24 V heater bus with separate 5 V logic,                 Not built. Heater power, trip
-                           PWM drivers, current sensing, two NTC sensors per module, three safety layers,              thresholds and cost are still to be
-                           one-channel KiCad schematic.                                                                sourced.
- CAD                       Hand and foot modules (liner, heater film, insulation, shell, sensor pockets,               Designed and rendered; not
-                           straps), wrist display concept, bedside controller.                                         manufactured.
- Viewer                    Unity 6 project and standalone Windows app; project checks 94 pass, 0 fail, 13              Software verified. Replays synthetic
-                           warnings (pending CAD and data files); 79 tests passing outside Unity.                      scenarios; not a live monitor.
+ Component                 What exists today                                                                         Maturity
+ Digital twin              Robust state-space filter (Gaussian-sum, GPB2) in Python with a per-minute                Verified on synthetic data. The real-
+                           export. Checks pass on synthetic data: closed-form limit, Monte Carlo agreement,          data fit has not yet succeeded, so no
+                           no use of future data.                                                                    real-data accuracy is claimed.
+ Data pipeline             VitalDB [2]: 4,456 development and 1,100 frozen, untouched held-out cases;                Development stage. An earlier
+                           final-test protocol still a draft. The first real-data fit failed: 0.1 °C rounding        model did worse than carrying the
+                           collapsed the noise estimates and 161 training cases were empty after excluding           last value forward and was replaced.
+                           each case’s last 30 min. A fix is written, not yet approved or run.
+ Controller                Python version (MATLAB/Simulink unavailable): 7 states, 14 transitions, latched           Simulated, with hardware stand-ins
+                           faults. 18 simulated test cases pass; a 19th awaits a real-data twin file.                and an assumed warming response.
+ Hardware                  Paper design: STM32 Nucleo-G474RE, 24 V heater bus with separate 5 V logic,               Not built. Heater power, trip
+                           PWM drivers, current sensing, two NTC sensors per module, three safety layers,            thresholds and cost are still to be
+                           one-channel KiCad schematic.                                                              sourced.
+ CAD                       Hand and foot modules (liner, heater film, insulation, shell, sensor pockets,             Designed and rendered; not
+                           straps), wrist display concept, bedside controller.                                       manufactured.
+ Viewer                    Unity 6 project and standalone Windows app; project checks 94 pass, 0 fail, 13            Software verified. Replays synthetic
+                           warnings (11 CAD stand-ins, 2 pending CSV files); off-Unity tests 79 pass, 1              scenarios; not a live monitor.
+                           ignored; Unity Test Runner not run.
 
 
 
-                                                                     Maturity today
-                                                                     NERAM is an integrated software and system-design proof-of-concept.
-                                                                     The forecasting core and the controller logic run and are verified in
-                                                                     simulation; the warming hardware exists as a documented design and
-                                                                     CAD.
-                                                                     It is not a medical device, it has not been tested on patients, and no
-                                                                     clinical benefit or standards compliance is claimed. The next stage is a
-                                                                     successful real-data fit, a bench prototype and clinical review.
+                                                                    Maturity today
+                                                                    NERAM is an integrated software and system-design proof-of-concept.
+                                                                    The forecasting core and the controller logic run and are verified in
+                                                                    simulation; the warming hardware exists as a documented design and
+                                                                    CAD.
+                                                                    It is not a medical device, it has not been tested on patients, and no
+                                                                    clinical benefit or standards compliance is claimed. The next stage is a
+                                                                    successful real-data fit, a bench prototype and clinical review.
 NERAM viewer replaying a simulated controller test: an
 over-temperature fault on one channel latches a safety
 shutdown. All values shown are simulated.
 
 
-Potential applications                                                 Where a collaboration could take NERAM next
-After further engineering, clinical review, validation                  • Prototyping: bench-test one supervised channel, then four.
-and regulatory assessment, NERAM could support:                         • Embedded electronics: sensors, drivers, current sense, cutoff.
- • temperature-risk forecasting as decision support;                    • Thermal testing: heater-to-skin lag, sensor accuracy, limits.
- • research on personalised thermal management;                         • Clinical expertise: thresholds, workflow, where forecasts help.
- • testing of modular, zone-wise warming;                               • Data and evaluation: datasets, protocols, monitor links.
- • integration studies with theatre monitors.                           • Regulatory guidance: a path towards a medical device.
+Potential applications                                                Where a collaboration could take NERAM next
+After further engineering, clinical review, validation                 • Prototyping: bench-test one supervised channel, then four.
+and regulatory assessment, NERAM could support:                        • Embedded electronics: sensors, drivers, current sense, cutoff.
+ • temperature-risk forecasting as decision support;                   • Thermal testing: heater-to-skin lag, sensor accuracy, limits.
+ • research on personalised thermal management;                        • Clinical expertise: thresholds, workflow, where forecasts help.
+ • testing of modular, zone-wise warming;                              • Data and evaluation: datasets, protocols, monitor links.
+ • integration studies with theatre monitors.                          • Regulatory guidance: a path towards a medical device.
 The aim is earlier awareness and one patient-specific
 view for the team; none of this is demonstrated yet.
 
